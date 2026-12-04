@@ -3,9 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- The short link the game shares (kopicatstudio.github.io/tumble). It sends visitors on to the store, while link
-     previews (WhatsApp, Messages) read the tags below. No meta refresh: some preview crawlers follow one and would show
-     the store's card instead of this one. When the Android version ships, send Android phones to Google Play here. -->
+<!-- The short link the game shares (kopicatstudio.github.io/tumble). It shows this page, then sends visitors on to the
+     store, while link previews (WhatsApp, Messages) read the tags below. The redirect waits until the page has drawn:
+     iOS hands the store address to the App Store app, and the page left behind in the browser should say Number Tumble,
+     not be blank. No meta refresh: some preview crawlers follow one and would show the store's card instead of this one.
+     When the Android version ships, send Android phones to Google Play here. -->
 <title>Number Tumble: can you beat my score?</title>
 <meta name="description" content="Merge. Rotate. Tumble. A free number puzzle for iPhone and iPad by Kopi Cat Studio.">
 <meta property="og:type" content="website">
@@ -20,9 +22,6 @@
 <meta name="apple-itunes-app" content="app-id=6820428300">
 <link rel="icon" type="image/png" href="../assets/appicon.png">
 <link rel="stylesheet" href="../styles.css">
-<script>
-  location.replace("https://apps.apple.com/app/id6820428300");
-</script>
 <style>
   .go { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center; padding: 24px; box-sizing: border-box; }
   .go img { width: 112px; height: 112px; border-radius: 26px; }
@@ -34,8 +33,15 @@
 <img src="../assets/appicon.png" alt="Number Tumble app icon" width="512" height="512">
 <h1>Number Tumble</h1>
 <p class="tagline">Merge. Rotate. Tumble.</p>
+<p>A friend challenged you to beat their score!</p>
+<p class="fine">Opening the App Store&hellip; If it didn't open, tap the button.</p>
 <a class="btn" href="https://apps.apple.com/app/id6820428300">Get it on the App Store</a>
-<p class="fine">A puzzle game by <a href="../index.html">Kopi Cat Studio</a></p>
+<p class="fine">A free puzzle game for iPhone and iPad by <a href="../index.html">Kopi Cat Studio</a> &middot; <a href="../privacy.html">Privacy</a></p>
 </main>
+<script>
+  window.addEventListener("load", function () {
+    setTimeout(function () { location.href = "https://apps.apple.com/app/id6820428300"; }, 600);
+  });
+</script>
 </body>
 </html>
